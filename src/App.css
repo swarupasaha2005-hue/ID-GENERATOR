@@ -18,6 +18,7 @@
 .app__tagline {
   font-size: 15px;
   color: var(--text);
+  text-align: center;
 }
 
 .app__main {
@@ -25,6 +26,57 @@
   flex-direction: column;
   gap: 20px;
   align-items: center;
+}
+
+/* --- Name / role form --- */
+
+.id-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--card-bg);
+}
+
+.id-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.id-form__label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-h);
+}
+
+.id-form__input {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text-h);
+  background: var(--bg);
+  transition: border-color 0.15s ease;
+}
+
+.id-form__input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.id-form__input[aria-invalid="true"] {
+  border-color: var(--accent-dark);
+}
+
+.id-form__error {
+  font-size: 12px;
+  color: var(--accent-dark);
+  margin: 0;
 }
 
 /* --- Frame preview --- */

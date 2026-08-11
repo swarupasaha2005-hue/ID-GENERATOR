@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
-import type { Adjustment } from "../lib/composite";
-import { DOWNLOAD_FILENAME, renderFrameBlob, triggerBlobDownload } from "../lib/exportFrame";
+import type { CardTemplate } from "../frameConfig";
+import type { Adjustment, CardText } from "../lib/composite";
+import { renderFrameBlob, triggerBlobDownload } from "../lib/exportFrame";
 import type { LoadedPhoto } from "../lib/loadImage";
 import { assertHashtagPresent, REQUIRED_HASHTAG, SHARE_COPY } from "../shareConfig";
 
@@ -8,6 +9,9 @@ interface ShareSectionProps {
   cardImage: HTMLImageElement | null;
   photo: LoadedPhoto | null;
   adjustment: Adjustment;
+  template: CardTemplate;
+  text?: CardText;
+  downloadFilename: string;
   onError: (message: string) => void;
 }
 
@@ -19,7 +23,7 @@ async function copyToClipboard(text: string) {
   return false;
 }
 
-export function ShareSection({ cardImage, photo, adjustment, onError }: ShareSectionProps) {
+export function ShareSection({ cardImage, photo, adjustment, template, text, downloadFilename, onError }: ShareSectionProps) {
   const [busy, setBusy] = useState<"x" | "linkedin" | "instagram" | null>(null);
   const [notice, setNotice] = useState("");
 
@@ -57,8 +61,8 @@ export function ShareSection({ cardImage, photo, adjustment, onError }: ShareSec
     setBusy("instagram");
     setNotice("");
     try {
-      const blob = await renderFrameBlob(cardImage, photo, adjustment);
-      triggerBlobDownload(blob, DOWNLOAD_FILENAME);
+      const blob = await renderFrameBlob(cardImage, photo, adjustment, template, text);
+      triggerBlobDownload(blob, downloadFilename);
       const copied = await copyToClipboard(SHARE_COPY.instagram);
       setNotice(
         copied
@@ -70,7 +74,7 @@ export function ShareSection({ cardImage, photo, adjustment, onError }: ShareSec
     } finally {
       setBusy(null);
     }
-  }, [cardImage, photo, adjustment, onError]);
+  }, [cardImage, photo, adjustment, template, text, downloadFilename, onError]);
 
   const disabled = !photo;
 
