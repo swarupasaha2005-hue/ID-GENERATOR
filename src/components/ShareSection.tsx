@@ -27,11 +27,54 @@ export function ShareSection({ cardImage, photo, adjustment, template, text, dow
   const [busy, setBusy] = useState<"x" | "linkedin" | "instagram" | null>(null);
   const [notice, setNotice] = useState("");
 
-  const handleXShare = useCallback(() => {
+  const handleXShare = useCallback(async () => {
+    if (!cardImage || !photo) return;
     assertHashtagPresent(SHARE_COPY.x);
-    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(SHARE_COPY.x)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  }, []);
+    setBusy("x");
+    setNotice("");
+    try {
+      const blob = await renderFrameBlob(cardImage, photo, adjustment, template, text);
+      const file = new File([blob], downloadFilename, { type: "image/png" });
+
+      // Web Share API with file support (mobile Safari/Chrome, some desktop
+      // browsers) can actually attach the generated image — X's web intent
+      // cannot, it only accepts prefilled text. Prefer sharing the file
+      // whenever the platform can, and only fall back to the
+      // download+copy+intent flow when it truly can't.
+      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+        setNotice("Opening share options…");
+        try {
+          await navigator.share({ text: SHARE_COPY.x, files: [file] });
+          setNotice("");
+        } catch (err) {
+          if (err instanceof Error && err.name === "AbortError") {
+            setNotice("");
+          } else {
+            throw err;
+          }
+        }
+        return;
+      }
+
+      // Desktop / unsupported browser fallback: an X web intent can only
+      // prefill text, it cannot attach a locally generated file. So we
+      // download the card, copy the caption, and open the composer with
+      // the text prefilled, then tell the user to attach the file themselves.
+      triggerBlobDownload(blob, downloadFilename);
+      const copied = await copyToClipboard(SHARE_COPY.x);
+      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(SHARE_COPY.x)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      setNotice(
+        copied
+          ? "Your card has been downloaded and the caption has been copied. Attach the card to your X post."
+          : "Your card has been downloaded. Attach it to your X post and paste this caption: " + SHARE_COPY.x
+      );
+    } catch {
+      onError("Couldn't prepare your X share. Please try again.");
+    } finally {
+      setBusy(null);
+    }
+  }, [cardImage, photo, adjustment, template, text, downloadFilename, onError]);
 
   const handleLinkedInShare = useCallback(async () => {
     assertHashtagPresent(SHARE_COPY.linkedin);
@@ -89,10 +132,10 @@ export function ShareSection({ cardImage, photo, adjustment, template, text, dow
           type="button"
           className="share-btn share-btn--x"
           onClick={handleXShare}
-          disabled={disabled}
+          disabled={disabled || busy === "x"}
           aria-label="Share on X"
         >
-          𝕏 Share
+          {busy === "x" ? "Preparing…" : "𝕏 Share"}
         </button>
         <button
           type="button"
