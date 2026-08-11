@@ -1,0 +1,361 @@
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100svh;
+}
+
+.app__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app__tagline {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.app__main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+/* --- Frame preview --- */
+
+.frame-preview {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--card-bg);
+}
+
+.frame-preview__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.frame-preview__canvas--draggable {
+  cursor: grab;
+}
+
+.frame-preview__canvas--draggable:active {
+  cursor: grabbing;
+}
+
+.frame-preview__hint {
+  position: absolute;
+  color: #8a6a55;
+  font-size: 14px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+/* --- Controls panel --- */
+
+.app__controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.uploader {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.uploader--dragging {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.uploader__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: center;
+  border-radius: 8px;
+  transition: opacity 0.15s ease;
+}
+
+.uploader__label:hover {
+  opacity: 0.85;
+}
+
+.uploader:has(input:disabled) {
+  opacity: 0.6;
+}
+
+.uploader:has(input:disabled) .uploader__label {
+  cursor: not-allowed;
+}
+
+.uploader:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.uploader__icon {
+  font-size: 28px;
+}
+
+.uploader__text {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.uploader__hint {
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0.75;
+}
+
+/* --- Adjuster --- */
+
+.adjuster {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--card-bg);
+}
+
+.adjuster__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adjuster__row--pad {
+  align-items: flex-start;
+}
+
+.adjuster__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+  min-width: 44px;
+}
+
+.adjuster__row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.adjuster__dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  grid-template-rows: repeat(3, 40px);
+  gap: 4px;
+}
+
+.adjuster__dpad button {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-h);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.adjuster__dpad button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.adjuster__dpad button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.adjuster__dpad button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.adjuster__reset {
+  font-size: 9px;
+  padding: 0 2px;
+  line-height: 1.1;
+}
+
+.adjuster__tip {
+  font-size: 12px;
+  color: var(--text);
+  opacity: 0.75;
+}
+
+/* --- Actions --- */
+
+.app__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.remove-btn,
+.download-btn {
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.remove-btn {
+  background: transparent;
+  color: var(--text);
+}
+
+.remove-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text-h);
+}
+
+.download-btn {
+  flex: 1;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+
+.download-btn:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.remove-btn:active:not(:disabled),
+.download-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.download-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.app__privacy {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.app__error {
+  text-align: center;
+  color: var(--accent-dark);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+/* --- Share section --- */
+
+.share {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 16px;
+  background: var(--card-bg);
+}
+
+.share__heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.share__buttons {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.share-btn {
+  border-radius: 999px;
+  padding: 12px 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  min-height: 44px;
+}
+
+.share-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.share-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.share-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.share-btn--x:hover:not(:disabled) {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.share-btn--linkedin:hover:not(:disabled) {
+  background: #0a66c2;
+  color: #fff;
+  border-color: #0a66c2;
+}
+
+.share-btn--instagram:hover:not(:disabled) {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+  color: #fff;
+  border-color: transparent;
+}
+
+.share__instagram-link {
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.share__hashtag {
+  font-weight: 700;
+  color: var(--accent-dark);
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+
+.share__notice {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-h);
+  background: color-mix(in srgb, var(--focus) 12%, transparent);
+  border-radius: 10px;
+  padding: 8px 12px;
+}

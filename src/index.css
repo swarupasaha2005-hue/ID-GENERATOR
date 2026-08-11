@@ -1,0 +1,74 @@
+:root {
+  --text: #4a4550;
+  --text-h: #1c1720;
+  --bg: #fff8f3;
+  --border: #ecdfd4;
+  --card-bg: #fffdfb;
+  --accent: #d1495b;
+  --accent-dark: #b5384a;
+  --focus: #1c7f6b;
+  --shadow: rgba(60, 30, 20, 0.12) 0 10px 30px -10px;
+
+  --sans: 'Poppins', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font: 17px/150% var(--sans);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #cdc6d1;
+    --text-h: #f6f1ee;
+    --bg: #1b1620;
+    --border: #332b39;
+    --card-bg: #241d29;
+    --shadow: rgba(0, 0, 0, 0.5) 0 10px 30px -10px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--text-h);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
