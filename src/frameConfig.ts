@@ -56,12 +56,12 @@ export const BUILDER_TEMPLATE: CardTemplate = {
     fontSize: 32,
     color: "#fbc9d9",
     name: {
-      label: "NAME",
+      label: "NAME:",
       y: 758,
       minFontSize: 22,
     },
     role: {
-      label: "ROLE",
+      label: "ROLE:",
       y: 826,
       minFontSize: 20,
     },
