@@ -2,8 +2,6 @@ export const REQUIRED_HASHTAG = "#FramedInGoa";
 
 export const SHARE_COPY = {
   x: `Just framed my Goa moment ✨🌴\n\n${REQUIRED_HASHTAG}`,
-  linkedin: `Just framed my Goa moment 🌴✨\n\nCelebrating the memories, the people, and the Goa energy.\n\n${REQUIRED_HASHTAG}`,
-  instagram: `Goa, but make it framed 🌴✨\n\n${REQUIRED_HASHTAG}`,
 };
 
 export function assertHashtagPresent(text: string) {
@@ -13,4 +11,4 @@ export function assertHashtagPresent(text: string) {
 }
 
 // Validate at module load so a copy edit that drops the hashtag fails fast.
-Object.values(SHARE_COPY).forEach(assertHashtagPresent);
+assertHashtagPresent(SHARE_COPY.x);

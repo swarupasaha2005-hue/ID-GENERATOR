@@ -341,7 +341,7 @@
 .share__buttons {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 10px;
 }
 
@@ -375,32 +375,6 @@
   background: #000;
   color: #fff;
   border-color: #000;
-}
-
-.share-btn--linkedin:hover:not(:disabled) {
-  background: #0a66c2;
-  color: #fff;
-  border-color: #0a66c2;
-}
-
-.share-btn--instagram:hover:not(:disabled) {
-  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
-  color: #fff;
-  border-color: transparent;
-}
-
-.share__instagram-link {
-  font-size: 13px;
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.share__hashtag {
-  font-weight: 700;
-  color: var(--accent-dark);
-  font-size: 14px;
-  letter-spacing: 0.2px;
 }
 
 .share__notice {

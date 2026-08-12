@@ -183,7 +183,6 @@ export function BuilderIdCardFlow() {
                   adjustment={adjustment}
                   template={BUILDER_TEMPLATE}
                   text={generatedText}
-                  downloadFilename={BUILDER_DOWNLOAD_FILENAME}
                   onError={setErrorMessage}
                 />
               </>
